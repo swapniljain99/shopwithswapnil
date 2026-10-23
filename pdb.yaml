@@ -1,0 +1,10 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: shopwithswapnil-pdb
+  namespace: shopwithswapnil
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: shopwithswapnil

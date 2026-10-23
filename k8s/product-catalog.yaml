@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-catalog
+  namespace: shopwithswapnil
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: product-catalog
+  template:
+    metadata:
+      labels:
+        app: product-catalog
+    spec:
+      containers:
+        - name: product-catalog
+          image: docker.io/swapniljain9999/productcatalog:v1
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_HTTP_PORTS
+              value: "8080"
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: shopwithswapnil-secrets
+                  key: postgres-db
+            - name: POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: shopwithswapnil-secrets
+                  key: postgres-username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: shopwithswapnil-secrets
+                  key: postgres-password
+            - name: ConnectionStrings__Products
+              value: Host=postgres;Port=5432;Database=$(POSTGRES_DB);Username=$(POSTGRES_USERNAME);Password=$(POSTGRES_PASSWORD)
+            - name: ProductApi__AdminApiKey
+              valueFrom:
+                secretKeyRef:
+                  name: shopwithswapnil-secrets
+                  key: product-admin-api-key
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-catalog-service
+  namespace: shopwithswapnil
+spec:
+  type: ClusterIP
+  selector:
+    app: product-catalog
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

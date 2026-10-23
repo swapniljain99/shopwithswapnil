@@ -1,0 +1,493 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "ShopWithSwapnil";
+}
+
+<style>
+    .hero {
+        min-height: 520px;
+        border-radius: 24px;
+        background:
+            linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(79, 70, 229, 0.82)),
+            url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=80')
+            center/cover;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 60px;
+        margin-bottom: 70px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-content {
+        max-width: 650px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 8px 16px;
+        border-radius: 50px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.7rem, 6vw, 5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: 22px;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.88);
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-shop {
+        background: #fff;
+        color: #4338ca;
+        padding: 14px 26px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.25s ease;
+    }
+
+    .btn-shop:hover {
+        transform: translateY(-3px);
+        color: #3730a3;
+        box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .btn-outline {
+        color: #fff;
+        border: 1px solid rgba(255,255,255,.5);
+        padding: 14px 26px;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.25s ease;
+    }
+
+    .btn-outline:hover {
+        background: rgba(255,255,255,.1);
+        color: #fff;
+    }
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .section-heading p {
+        color: #6b7280;
+    }
+
+    .category-card {
+        border: 0;
+        border-radius: 18px;
+        padding: 30px 20px;
+        text-align: center;
+        background: #f8fafc;
+        height: 100%;
+        transition: 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .category-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 15px 35px rgba(0,0,0,.09);
+        color: inherit;
+    }
+
+    .category-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 18px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        background: #eef2ff;
+    }
+
+    .category-card h5 {
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .category-card span {
+        color: #6b7280;
+        font-size: .9rem;
+    }
+
+    .product-card {
+        border: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 30px rgba(0,0,0,.07);
+        height: 100%;
+        transition: .3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0,0,0,.12);
+    }
+
+    .product-image {
+        height: 230px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .product-info {
+        padding: 22px;
+    }
+
+    .product-info h5 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .product-description {
+        color: #6b7280;
+        font-size: .92rem;
+        margin-bottom: 15px;
+    }
+
+    .price {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #4338ca;
+    }
+
+    .buy-btn {
+        display: inline-block;
+        background: #4338ca;
+        color: white;
+        padding: 9px 15px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: .9rem;
+        font-weight: 600;
+    }
+
+    .buy-btn:hover {
+        background: #3730a3;
+        color: white;
+    }
+
+    .feature-section {
+        margin: 80px 0;
+        padding: 55px 35px;
+        border-radius: 24px;
+        background: #f8fafc;
+    }
+
+    .feature-item {
+        text-align: center;
+        padding: 15px;
+    }
+
+    .feature-item .icon {
+        font-size: 34px;
+        margin-bottom: 15px;
+    }
+
+    .feature-item h5 {
+        font-weight: 700;
+    }
+
+    .feature-item p {
+        color: #6b7280;
+        font-size: .92rem;
+    }
+
+    @@media (max-width: 768px) {
+        .hero {
+            min-height: 500px;
+            padding: 35px 25px;
+            border-radius: 18px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            ✨ Welcome to ShopWithSwapnil
+        </span>
+
+        <h1>
+            Shop Smart.<br />
+            Live Better.
+        </h1>
+
+        <p>
+            Discover quality products, great deals and everyday essentials
+            carefully selected for you.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#products" class="btn-shop">
+                Start Shopping →
+            </a>
+
+            <a href="#categories" class="btn-outline">
+                Explore Categories
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section id="categories" class="mb-5">
+
+    <div class="section-heading">
+        <h2>Shop by Category</h2>
+        <p>Find exactly what you're looking for</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-6 col-md-3">
+            <a href="#" class="category-card">
+                <div class="category-icon">👕</div>
+                <h5>Fashion</h5>
+                <span>Latest styles</span>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="#" class="category-card">
+                <div class="category-icon">💻</div>
+                <h5>Electronics</h5>
+                <span>Smart technology</span>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="#" class="category-card">
+                <div class="category-icon">🏠</div>
+                <h5>Home & Living</h5>
+                <span>Make home better</span>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="#" class="category-card">
+                <div class="category-icon">🎁</div>
+                <h5>Gifts</h5>
+                <span>Something special</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section id="products" class="my-5">
+
+    <div class="section-heading">
+        <h2>Featured Products</h2>
+        <p>Popular picks from ShopWithSwapnil</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="product-card">
+
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+                    alt="Premium sneakers" />
+
+                <div class="product-info">
+                    <h5>Premium Sneakers</h5>
+
+                    <p class="product-description">
+                        Comfortable everyday sneakers with a modern design.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">£59.99</span>
+                        <a href="#" class="buy-btn">View</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+            <div class="product-card">
+
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
+                    alt="Smart watch" />
+
+                <div class="product-info">
+                    <h5>Smart Watch</h5>
+
+                    <p class="product-description">
+                        Stay connected and track your day in style.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">£89.99</span>
+                        <a href="#" class="buy-btn">View</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+            <div class="product-card">
+
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=80"
+                    alt="Home decor" />
+
+                <div class="product-info">
+                    <h5>Modern Home Decor</h5>
+
+                    <p class="product-description">
+                        Stylish pieces designed to make your space feel special.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">£34.99</span>
+                        <a href="#" class="buy-btn">View</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+            <div class="product-card">
+
+                <img
+                    class="product-image"
+                    src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80"
+                    alt="Headphones" />
+
+                <div class="product-info">
+                    <h5>Wireless Headphones</h5>
+
+                    <p class="product-description">
+                        Enjoy immersive sound wherever you go.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">£74.99</span>
+                        <a href="#" class="buy-btn">View</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="feature-section">
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="feature-item">
+                <div class="icon">🚚</div>
+                <h5>Fast Delivery</h5>
+                <p>Quick and reliable delivery to your door.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-item">
+                <div class="icon">🔒</div>
+                <h5>Secure Shopping</h5>
+                <p>Your shopping experience is designed with security in mind.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-item">
+                <div class="icon">⭐</div>
+                <h5>Quality Products</h5>
+                <p>Discover products selected with care.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-item">
+                <div class="icon">💬</div>
+                <h5>Customer Support</h5>
+                <p>We're here to help whenever you need us.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="text-center my-5 py-5">
+
+    <h2 class="fw-bold mb-3">
+        Ready to discover something new?
+    </h2>
+
+    <p class="text-muted mb-4">
+        Explore our collection and find your next favourite product.
+    </p>
+
+    <a href="#products" class="btn btn-primary btn-lg px-4">
+        Shop Now →
+    </a>
+
+</section>
