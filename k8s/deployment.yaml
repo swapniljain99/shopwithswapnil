@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: shopwithswapnil-deployment
   namespace: shopwithswapnil
+//comments: This deployment is for the shopwithswapnil application. It uses the Docker image from Docker Hub and sets up probes for health checks. The deployment will create 2 replicas of the application.
 spec:
   replicas: 2
   selector:

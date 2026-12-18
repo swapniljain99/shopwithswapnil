@@ -3,6 +3,7 @@ kind: Service
 metadata:
   name: shopwithswapnil-service
   namespace: shopwithswapnil
+//comment 
 spec:
   type: ClusterIP
   selector:
