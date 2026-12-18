@@ -11,13 +11,18 @@ spec:
     - name: postgres
       port: 5432
       targetPort: 5432
----
+-------------------
+//swapnil commit 
 apiVersion: v1
 kind: Service
 metadata:
   name: postgres-headless
   namespace: shopwithswapnil
 spec:
+///why you want to use headless service for postgres add there 
+///uth
+///now i can do not connect to postgres from outside the cluster because it is a headless service.
+
   clusterIP: None
   selector:
     app: postgres
