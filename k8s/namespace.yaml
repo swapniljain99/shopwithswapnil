@@ -1,5 +1,5 @@
 apiVersion: v1
-//updated: This namespace is created for the shopwithswapnil application to isolate its resources and manage them effectively within the Kubernetes cluster.
+//updated: This namespace was created for the shopwithswapnil application to isolate its resources and manage them effectively within the Kubernetes cluster.
 kind: Namespace
 metadata:
   name: shopwithswapnil
